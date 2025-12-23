@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #00ff99;
+      font-family: "Courier New", monospace;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    #terminal {
+      border: 2px solid #00ff99;
+      padding: 20px;
+      width: 600px;
+      min-height: 200px;
+      box-shadow: 0 0 20px #00ff99;
+      z-index: 10;
+    }
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1em;
+      background-color: #00ff99;
+      vertical-align: bottom;
+      animation: blink 1s infinite;
+      margin-left: 2px;
+    }
+    @keyframes blink {
+      0%, 50% { background-color: #00ff99; }
+      51%, 100% { background-color: transparent; }
+    }
+
+    /* Firma personalizada */
+    #firma {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #8cf5c1;
+      opacity: 0; /* oculta al inicio */
+    }
+    .mostrar {
+      animation: aparecer 2s forwards;
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Monitos */
+    .monito {
+      position: fixed;
+      top: -160px;
+      pointer-events: none;
+      font-size: 100px;
+      animation-name: caer, balanceo;
+      animation-fill-mode: forwards;
+      z-index: 20;
+    }
+    @keyframes caer {
+      from { top: -160px; }
+      to   { top: 110vh; }
+    }
+    @keyframes balanceo {
+      from { transform: translateX(0) rotate(-8deg); }
+      to   { transform: translateX(40px) rotate(8deg); }
+    }
+
+    /* Estrellitas */
+    .estrella {
+      position: fixed;
+      background: #fff;
+      border-radius: 50%;
+      width: 4px;
+      height: 4px;
+      opacity: 0;
+      animation: brillo 2s infinite;
+      z-index: 1;
+    }
+    @keyframes brillo {
+      0% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.5); }
+      100% { opacity: 0; transform: scale(0.5); }
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal">
+    <span id="message"></span><span class="cursor"></span>
+  </div>
+  <!-- Firma oculta al inicio -->
+  <div id="firma">Atte: Karen 🪽❤️</div>
+
+  <script>
+    const text = "FELIZ CUMPLEAÑOS MONITO 🙈💗🎈!\nQuería desearte un hermoso día, sos un programador increíble y con tanta dedicación.\nQue este año te traiga nuevos proyectos y nuevas metas.\nTe deseo una vida llena de éxito, alegría y amor.\nSos el MEJOR Desarrollador que tiene mercado libre. 💻✨\nFELICES 30 ❤️";
+    let i = 0;
+
+    function typeWriter() {
+      if (i < text.length) {
+        if (text.charAt(i) === "\n") {
+          document.getElementById("message").innerHTML += "<br>";
+        } else {
+          document.getElementById("message").innerHTML += text.charAt(i);
+        }
+        i++;
+        setTimeout(typeWriter, 80);
+      } else {
+        confetti({ particleCount: 180, spread: 80, origin: { y: 0.6 } });
+        lanzarMonitos();
+        crearEstrellas();
+        mostrarFirma(); // ✨ mostrar firma al final
+      }
+    }
+    typeWriter();
+
+    function lanzarMonitos() {
+      const emojis = ["🐵","❤️","🙈","❤️","🙉","❤️","🙊"];
+      const cantidad = 12;
+      for (let k = 0; k < cantidad; k++) {
+        const span = document.createElement("span");
+        span.className = "monito";
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = Math.random() * (window.innerWidth - 100) + "px";
+        span.style.animationDelay = (Math.random() * 2) + "s";
+        span.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 6000);
+      }
+    }
+
+    function crearEstrellas() {
+      const cantidad = 40;
+      for (let i = 0; i < cantidad; i++) {
+        const estrella = document.createElement("div");
+        estrella.className = "estrella";
+        estrella.style.left = Math.random() * window.innerWidth + "px";
+        estrella.style.top = Math.random() * window.innerHeight + "px";
+        estrella.style.animationDelay = (Math.random() * 2) + "s";
+        document.body.appendChild(estrella);
+      }
+    }
+
+    function mostrarFirma() {
+      const firma = document.getElementById("firma");
+      firma.classList.add("mostrar"); // activa animación solo al final
+    }
+  </script>
+</body>
+</html>
